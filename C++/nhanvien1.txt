@@ -1,0 +1,3 @@
+Ho ten: nguyen van AMuc luong: 333Chuc vu: truong phongQue quan: tphcm
+Ho ten: pham van machMuc luong: 666Chuc vu: nhan vienQue quan: tphcm
+Ho ten: tran thanhMuc luong: 999Chuc vu: giam docQue quan: tphcm

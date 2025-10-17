@@ -1,0 +1,349 @@
+#include <iostream>
+// Thu vien ho tro can le khi in cay
+#include <iomanip> 
+using namespace std;
+#define COUNT 10
+
+// Khai bao cau truc 1 nut trong cay nhi phan
+struct Node_87_An
+{
+    // Gia tri cua nut
+    int info_87_An;
+    // Con tro den nut con trai va phai cua node
+    Node_87_An* left_87_An, * right_87_An;
+};
+
+// Khai bao con tro goc cua cay
+Node_87_An* root_87_An = NULL;
+
+// Khoi tao cay rong
+void init_87_An() {
+    root_87_An = NULL;
+}
+
+int rong_29_Duy() {
+    return root_87_An == NULL;
+}
+
+// Tao nut moi co gia tri x
+Node_87_An* createNode_87_An(int x_87_An) {
+    // Cap phat bo nho cho nut moi
+    Node_87_An* p_87_An = new Node_87_An;
+    // Gan gia tri cho nut
+    p_87_An->info_87_An = x_87_An;
+    // Khoi tao con trai va phai la NULL
+    p_87_An->left_87_An = p_87_An->right_87_An = NULL;
+    // Tra ve nut vua tao
+    return p_87_An;
+}
+
+// Ham chen gia tri x vao cay nhi phan tim kiem
+void insert_87_An(Node_87_An*& root_87_An, int x_87_An) {
+    // Neu cay rong thi tao nut goc
+    if (rong_29_Duy())
+        root_87_An = createNode_87_An(x_87_An);
+    else {
+        // Neu x nho hon nut hien tai thi chen vao nhanh trai
+        if (x_87_An < root_87_An->info_87_An)
+            insert_87_An(root_87_An->left_87_An, x_87_An);
+        // Neu x lon hon nut hien tai thi chen vao nhanh phai
+        else if (x_87_An > root_87_An->info_87_An)
+            insert_87_An(root_87_An->right_87_An, x_87_An);
+        // Neu x trung voi nut hien tai thi bo qua (khong chen)
+    }
+}
+
+//ham in cay nhi phan theo dang cay 
+void print2DUTIL_87_An(Node_87_An* p_87_An, int space_87_An) {
+    //neu nut hien tai la NULL, ket thuc ham
+    if (p_87_An == NULL)
+        return;
+    //tang khoang cach giua cac cap do trong cay 
+    //(de cac nut con cach xa nut cha hon khi in)
+    space_87_An += COUNT;
+    //xu ly cay con ben phai truoc
+    print2DUTIL_87_An(p_87_An->right_87_An, space_87_An);
+    cout << endl;
+    //tao khoang trang truoc khi in nut de the hien cap do
+    for (int i_87_An = COUNT; i_87_An < space_87_An; i_87_An++)
+        cout << " ";
+    //in gia tri thong tin cua nut hien tai
+    cout << p_87_An->info_87_An << "\n";
+    //xu ly cay con ben trai
+    print2DUTIL_87_An(p_87_An->left_87_An, space_87_An);
+}
+
+//Wrapper over print2DUTIL()_87_An
+void Process_free_87_An() {
+    //goi ham in cay voi nut goc 
+    print2DUTIL_87_An(root_87_An, 15);
+}
+
+//1. dem so nut tren cay
+int demSoNut_87_An(Node_87_An* root_87_An) {
+    // Neu cay rong thi tra ve 0
+    if (rong_29_Duy())
+        return 0;
+    // Cong 1 nut hien tai + so nut ben trai + so nut ben phai
+    return 1 + demSoNut_87_An(root_87_An->left_87_An) + demSoNut_87_An(root_87_An->right_87_An);
+}
+
+//2. dem so nut la 
+int demNutLa_87_An(Node_87_An* root_87_An) {
+    // Neu cay rong thi tra ve 0
+    if (rong_29_Duy())
+        return 0;
+    // Neu la nut la thi tra ve 1
+    if (root_87_An->left_87_An == NULL && root_87_An->right_87_An == NULL)
+        return 1;
+    // Nguoc lai dem nut la o nhanh trai va nhanh phai
+    return demNutLa_87_An(root_87_An->left_87_An) + demNutLa_87_An(root_87_An->right_87_An);
+}
+
+//3. dem so nut trong
+int demNutTrong_87_An(Node_87_An* root_87_An) {
+    // Neu cay rong hoac la nut la thi tra ve 0
+    if (rong_29_Duy()
+        || (root_87_An->left_87_An == NULL && root_87_An->right_87_An == NULL))
+        return 0;
+    // Dem nut hien tai + nut trung gian ben trai + nut trung gian ben phai
+    return 1 + demNutTrong_87_An(root_87_An->left_87_An) + demNutTrong_87_An(root_87_An->right_87_An);
+}
+
+//4. Ham tinh chieu cao cua cay nhi phan
+int chieuCaoCay_87_An(Node_87_An* root_87_An) {
+    // Neu cay rong thi chieu cao la -1 (hoac 0 tuy theo quy uoc)
+    if (root_87_An == NULL)
+        return -1; // Hoac return 0 neu muon tinh theo so nut
+    // Tinh chieu cao nhanh trai va phai
+    int trai = chieuCaoCay_87_An(root_87_An->left_87_An);
+    int phai = chieuCaoCay_87_An(root_87_An->right_87_An);
+    // Chieu cao cua cay la max(trai, phai) + 1
+    int cao = (trai > phai ? trai : phai);
+    return 1 + cao;
+}
+
+//6a. tim gia tri lon nhat
+int findMax_87_An(Node_87_An* root_87_An) {
+    // Neu cay rong thi khong co gia tri
+    if (rong())
+    {
+        cout << "Cay rong!\n";
+        //tra ve -1 neu cay rong
+        return -1;
+    }
+    // Duyet den nut phai cuoi cung cua cay
+    while (root_87_An->right_87_An != NULL)
+        root_87_An = root_87_An->right_87_An;
+    // Nut cuoi ben phai la nut co gia tri lon nhat
+    return root_87_An->info_87_An;
+}
+
+//6b. tim gia tri nho nhat
+int finMin_87_An(Node_87_An* root_87_An)
+{
+    //neu cay rong thi khong co gia tri
+    if (root_87_An == NULL)
+    {
+        cout << "Cay rong!\n";
+        //tra ve -1 neu cay rong
+        return -1;
+    }
+    //duyet den nut trai cuoi cung cua cay
+    while (root_87_An->left_87_An != NULL)
+        root_87_An = root_87_An->left_87_An;
+    //nut cuoi ben trai la nut co gia tri nho nhat
+    return root_87_An->info_87_An;
+}
+
+
+//7. tinh tong cac gia tri 
+int tinhTong_87_An(Node_87_An* root_87_An)
+{
+    // Neu cay rong thi tong la 0
+    if (root_87_An == NULL)
+        return 0;
+    // Tong = gia tri nut hien tai + tong nhanh trai + tong nhanh phai
+    return root_87_An->info_87_An + tinhTong_87_An(root_87_An->left_87_An) + tinhTong_87_An(root_87_An->right_87_An);
+}
+
+//8. Ham xuat cac nut o muc k (goc la muc 0)
+void xuatCacNutOMucK_87_An(Node_87_An* root_87_An, int k_87_An)
+{
+    // Neu cay rong thi ket thuc
+    if (root_87_An == NULL)
+        return;
+    // Neu muc hien tai la 0, in gia tri nut
+    if (k_87_An == 0)
+    {
+        cout << root_87_An->info_87_An << " ";
+    }
+    else
+    {
+        // Giam muc xuong va de quy sang nhanh trai va phai
+        xuatCacNutOMucK_87_An(root_87_An->left_87_An, k_87_An - 1);
+        xuatCacNutOMucK_87_An(root_87_An->right_87_An, k_87_An - 1);
+    }
+}
+
+//9. Ham dem so nut la o muc k
+int demNutLaOMucK_87_An(Node_87_An* root_87_An, int k_87_An)
+{
+    // Neu cay rong thi khong co nut nao
+    if (root_87_An == NULL)
+        return 0;
+    // Neu muc can dem la 0 va la nut la thi tra ve 1
+    if (k_87_An == 0 && root_87_An->left_87_An == NULL && root_87_An->right_87_An == NULL)
+        return 1;
+    // Nguoc lai, giam muc xuong va de quy sang trai va phai
+    return demNutLaOMucK_87_An(root_87_An->left_87_An, k_87_An - 1) +
+        demNutLaOMucK_87_An(root_87_An->right_87_An, k_87_An - 1);
+}
+
+// Ham dem so nut khong la trong cay 
+int demNutKoLa_87_An(Node_87_An* root_87_An)
+{
+    // Neu cay rong thi tra ve 0
+    if (root_87_An == NULL)
+        return 0;
+    // Neu la nut la (khong co con) thi khong dem
+    if (root_87_An->left_87_An == NULL && root_87_An->right_87_An == NULL)
+        return 0;
+    // Nut hien tai khong la nut la, dem + tiep tuc de quy trai va phai
+    return 1 + demNutKoLa_87_An(root_87_An->left_87_An) + demNutKoLa_87_An(root_87_An->right_87_An);
+}
+
+// Ham xuat cac phan tu nho hon 6 trong cay
+void xuatNhoHon6_87_An(Node_87_An* root_87_An)
+{
+    // Neu cay rong thi khong lam gi
+    if (root_87_An == NULL)
+        return;
+    // De quy nhanh trai
+    xuatNhoHon6_87_An(root_87_An->left_87_An);
+    // Neu gia tri nut hien tai < 6 thi in ra
+    if (root_87_An->info_87_An < 6)
+        cout << root_87_An->info_87_An << "\t";
+    // Neu nut hien tai < 6 thi moi can xet nhanh phai
+    if (root_87_An->info_87_An < 6)
+        xuatNhoHon6_87_An(root_87_An->right_87_An);
+    // Neu >= 6 thi bo qua nhanh phai vi cay ben phai toan lon hon
+}
+
+
+int main()
+{
+    // Khai bao bien lua chon va gia tri x
+    int choice_87_An, x_87_An;
+    // Goi ham khoi tao cay
+    init_87_An();
+
+    // Lap menu cho den khi nhap 0
+    do {
+        // Hien thi danh sach chuc nang
+        cout << "\n0)  Thoat\n";
+        cout << "1)  Them 1 phan tu vao cay\n";
+        cout << "2)  Tinh tong cac phan tu trong cay\n";
+        cout << "3)  GTLN trong cay\n";
+        cout << "4)  GTNN trong cay\n";
+        cout << "5)  So luong cac nut trong cay\n";
+        cout << "6)  So luong cac nut la trong cay\n";
+        cout << "7)  So luong cac nut khong la trong cay\n";
+        cout << "8)  So luong cac nut --trong(trung gian) --trong cay\n";
+        cout << "9)  Xuat cac ptu nho hon 6 trong cay\n";
+        cout << "10) Tinh chieu cao cua cay\n";
+        cout << "11) xuat ra man hinh ca nut o muc k\n";
+        cout << "12) dem nut la o muc k\n";
+        cout << "13) xuat cay\n";
+        cout << "-----------------------------\n";
+        // Nhan lua chon tu nguoi dung
+        cout << "Nhap lua chon ban muon: ";
+        cin >> choice_87_An;
+
+        // Xu ly lua chon
+        switch (choice_87_An)
+        {
+            // Lua chon 1: them gia tri vao cay
+        case 1:
+            cout << "Nhap phantu muon them: ";
+            cin >> x_87_An;
+            insert_87_An(root_87_An, x_87_An);
+            break;
+
+            //lua chon 2: tinh tong cac nut
+        case 2:
+            cout << "tong cac nut trong cay la: " << tinhTong_87_An(root_87_An);
+            cout << endl;
+            break;
+
+            //lua chon 3: tim gia tri lon nhat
+        case 3:
+            cout << "gia tri lon nhat trong cay la: " << findMax_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 4: tim gia tri nho nhat
+        case 4:
+            cout << "gia tri nho nhat trong cay la: " << finMin_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 5: so luong nut trong cay
+        case 5:
+            cout << "so luong nut trong cay: " << demSoNut_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 6: so luong nut la trong cay
+        case 6:
+            cout << "so luong nut la trong cay: " << demNutLa_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 7: so luong cac nut khong la trong cay
+        case 7:
+            cout << "so luong nut khong la trong cay: " << demNutKoLa_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 8: so luong nut trong trong cay
+        case 8:
+            cout << "so luong nut trong trong cay: " << demNutTrong_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 9: xuat cac nut nho hon ptu 6
+        case 9:
+            cout << "cac phan tu nho hon 6: ";
+            xuatNhoHon6_87_An(root_87_An);
+            cout << endl;
+            break;
+
+            //lua chon 10: tinh chieu cao cua cay
+        case 10:
+            cout << "Chieu cao cua cay la: " << chieuCaoCay_87_An(root_87_An) << endl;
+            break;
+
+            //lua chon 11: so nut o muc k
+        case 11:
+            cout << "Nhap muc k: ";
+            cin >> x_87_An;
+            cout << "Cac nut o muc " << x_87_An << " la: ";
+            xuatCacNutOMucK_87_An(root_87_An, x_87_An);
+            cout << endl;
+            break;
+
+            //lua chon 12: so la o muc k
+        case 12:
+            cout << "Nhap muc k: ";
+            cin >> x_87_An;
+            cout << "So nut la o muc " << x_87_An << " la: ";
+            cout << demNutLaOMucK_87_An(root_87_An, x_87_An) << endl;
+            break;
+
+            // Lua chon 13: xuat cay theo chieu ngang
+        case 13:
+            cout << "xuat cay:\n";
+            Process_free_87_An();
+            break;
+        }
+        system("pause");
+        system("cls");
+    } while (choice_87_An != 0); // Thoat khi nguoi dung nhap 0
+
+    return 0;
+}
